@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u4jyudj7s48G2+z1xK3KHYJuE6dgZLGdc6NXXi6iq8c=' 'sha256-F/pgEwd/ga/+Z8DCTH3VfY6R1HR3LTHel5APn18BEfM=' 'sha256-bdn3JqjX/SjTlz4JW01vF3c6yCUBv1Au6HQvQb+re5g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://codalix-counter.codalix.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u4jyudj7s48G2+z1xK3KHYJuE6dgZLGdc6NXXi6iq8c=' 'sha256-T8QueoLyjethKD1hqIorea8PuY1Dgq+1R9+fIQitXMM=' 'sha256-bdn3JqjX/SjTlz4JW01vF3c6yCUBv1Au6HQvQb+re5g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://codalix-counter.codalix.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <script src="/frame.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
@@ -539,7 +539,7 @@ function runProd() {
   const on = tabs.find((x) => x.classList.contains('on')); on.classList.add('run');
   prodTimer = setTimeout(() => showProd(tabs[(tabs.indexOf(on) + 1) % tabs.length]), 10000);
 }
-document.querySelectorAll('.ptabs button').forEach((t) => t.addEventListener('click', () => { prodAuto = false; showProd(t); runProd(); }));
+document.querySelectorAll('.ptabs button').forEach((t) => t.addEventListener('click', () => { location.href = t.dataset.prod === 'osm' ? '/ar/ontap-share-manager/' : '/ar/the-clinic/'; }));
 runProd();
 
 /* ---------- Screen changes: a diagonal wipe along the X ---------- */
